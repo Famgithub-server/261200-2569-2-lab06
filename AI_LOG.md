@@ -103,7 +103,7 @@
 >    * บั๊กการรักษาเป้าหมายที่พ่ายแพ้แล้วใน SectAlchemist.brewElixir() ...
 >    * ความครอบคลุมของการทดสอบใน Lab05.java (Test Coverage Gaps) ...
 >    * การตั้งชื่อเมธอด cultivation() ใน MurimCharacter (เสริมในข้อ 8) ...
->    วิเคราะห์แบบละเอียด
+>      วิเคราะห์แบบละเอียด
 
 * **Summary of AI Action:** Updated the document to include constructor specifications with base speeds (12, 10, 11), `cauldronShield` side effects, alive-target (`target.getHP() > 0`) postconditions, exact `"Weigth: "` typo reference, and the three additional code review findings (`brewElixir` dead-target bug, `cultivateQi`/`equipToHand` test coverage gaps, and `cultivation()` method naming).
 
@@ -130,14 +130,17 @@
 ### Prompt 7: Alignment with Lecture 06 (Declarative Specs, Code Review Rules & Formatting Fixes)
 
 > ไฟล์ Lab06.pdf ยังคงเป็นฉบับร่างเดิมก่อนปรับตามสไลด์ Lecture 06: Designing Specifications และยังมีข้อผิดพลาดจากการเรนเดอร์สัญลักษณ์ทางคณิตศาสตร์หลงเหลืออยู่ครบทั้ง 9 หน้า การแก้ไขให้สมบูรณ์พร้อมส่งควรแบ่งออกเป็น 3 ส่วนหลัก ดังนี้ครับ
+>
 > 1. ปรับแก้เนื้อหาส่วนที่ 1 (Method Specifications) ให้ตรงตามหลัก Lecture 06
->    - เพิ่ม Precondition (name != null) ใน Constructors (อ้างอิง Slide 6 & 13–14)
->    - ตัดชื่อ private fields และซอร์สโค้ดออกจาก Public Specs (อ้างอิง Slide 11 — Dos and Don'ts)
->    - เปลี่ยนจาก Operational Spec เป็น Declarative Spec (อ้างอิง Slides 15–18)
+>    * เพิ่ม Precondition (name != null) ใน Constructors (อ้างอิง Slide 6 & 13–14)
+>    * ตัดชื่อ private fields และซอร์สโค้ดออกจาก Public Specs (อ้างอิง Slide 11 — Dos and Don'ts)
+>    * เปลี่ยนจาก Operational Spec เป็น Declarative Spec (อ้างอิง Slides 15–18)
+>
 > 2. อัปเกรดส่วนที่ 2 (Code Review) ให้ครอบคลุมกฎทั้ง 6 ข้อจากสไลด์
->    - เพิ่มข้อ 9: การใช้ตัวเลขค่าคงที่ลอยๆ (Rule #1: Avoid Magic Numbers)
->    - เสริมเรื่อง final Parameters ในข้อ 8 (Rule #5: One Purpose for Each Variable)
->    - จัดกลุ่มหัวข้อตามเป้าหมายหลัก 3 ด้านของสไลด์ (Slide 32: Safe from bugs, Easy to understand, Ready for change)
+>    * เพิ่มข้อ 9: การใช้ตัวเลขค่าคงที่ลอยๆ (Rule #1: Avoid Magic Numbers)
+>    * เสริมเรื่อง final Parameters ในข้อ 8 (Rule #5: One Purpose for Each Variable)
+>    * จัดกลุ่มหัวข้อตามเป้าหมายหลัก 3 ด้านของสไลด์ (Slide 32: Safe from bugs, Easy to understand, Ready for change)
+>
 > 3. รายการแก้คำผิด สัญลักษณ์หาย และบรรทัดซ้อน (ครบทั้ง 9 หน้า)
 
 * **Summary of AI Action:** Rewrote Section 1 into strict declarative specifications (`requires`, `returns`, `effects`) removing private field/implementation references and adding `name != null` preconditions to constructors. Upgraded Section 2 with Rule #1 (Magic Numbers), Rule #5 (`final` parameters), and Slide 32 quality goals, while wrapping all code and math expressions in `<code>` tags to prevent rendering/symbol corruption.
@@ -147,3 +150,53 @@
 > record model & prompt history in AI_LOG.md
 
 * **Summary of AI Action:** Updated `AI_LOG.md` to include Prompts 7 and 8 along with their corresponding AI actions.
+
+### Prompt 9: Embed Javadoc Specifications into `Accessory.java`
+
+> *(Provided full `Accessory.java` source code)*
+> 1. write a specification for each of the methods you implemented in the last lab
+>   - preconditions
+>   - postconditions
+>   - side effects
+> เขียนในโค้ดที่ส่งไปให้หน่อย .java
+
+* **Summary of AI Action:** Generated `Accessory_2.java` with declarative Javadoc specifications (`Preconditions`, `Postconditions`, `Side Effects`) added above every interface method, constructor, and concrete/abstract class method while keeping the original logic intact.
+
+### Prompt 10: Embed Javadoc Specifications into `CharacterClasses.java`
+
+> *(Provided full `CharacterClasses.java` source code)*
+
+* **Summary of AI Action:** Generated `CharacterClasses_2.java` with declarative Javadoc specifications (`Preconditions`, `Postconditions`, `Side Effects`) added above all constructors and methods in `SectSwordSaint`, `SectAlchemist`, and `SectStrategist`.
+
+### Prompt 11: Lecture 06 Slide Review & Alignment Summary
+
+> *(Attached `261200 2569-2 lec06_ Designing Specifications.pdf`)*
+
+* **Summary of AI Action:** Reviewed the attached Lecture 06 slides and summarized the official course standards for specification writing (`requires`, `returns`, `effects`, mutating receiver objects as `effects`, Dos & Don'ts, Deterministic vs. Underdetermined, Declarative vs. Operational) and code review criteria (Rules #1–#6 and the 3 main goals).
+
+### Prompt 12: Text-Based Specification Output for `Accessory_3.java`
+
+> write a specification for each of the methods you implemented in the last lab
+> - preconditions
+>   - postconditions
+>   - side effects
+> *(Attached `Accessory_3.java`)*
+
+* **Summary of AI Action:** Provided structured method specifications (`requires`, `returns`, `effects`) following the Lecture 06 conventions for `Accessory_3.java`.
+
+### Prompt 13: Embed Lecture 06 Javadoc (`@param`, `requires`, `returns`, `effects`) Across All `.java` Files
+
+> write a specification for each of the methods you implemented in the last lab
+> - preconditions
+>   - postconditions
+>   - side effects
+> เขียนใน code ให้หน่อยแบบใน java พวก requires return
+> *(Attached `261200 2569-2 lec06_ Designing Specifications_2.pdf`, `Accessory_4.java`, `Lab05_2.java`, `MurimCharacters_2.java`, `CharacterClasses_3.java`)*
+
+* **Summary of AI Action:** Generated all four Java files (`Accessory_5.java`, `MurimCharacters_3.java`, `CharacterClasses_4.java`, `Lab05_3.java`) with complete Javadoc comments following the exact Lecture 06 format (`@param`, `requires`, `returns`, `effects`) on every interface, enum, constructor, and method.
+
+### Prompt 14: Final AI Log Update
+
+> record model & prompt history in AI_LOG.md
+
+* **Summary of AI Action:** Updated `AI_LOG.md` to record Prompts 9 through 14 and their corresponding outputs.
